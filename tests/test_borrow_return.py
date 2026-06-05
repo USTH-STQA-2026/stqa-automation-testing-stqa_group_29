@@ -62,7 +62,7 @@ def test_borrow_book(page, test_config):
     sem_text = " ".join(page.locator("flt-semantics").all_text_contents()).lower()
     assert "đang mượn" in sem_text or "thành công" in sem_text, \
         "Lỗi: Không tìm thấy trạng thái 'Đang mượn' hoặc thông báo mượn sách thành công!"
-    page.screenshot(path=os.path.join(SCREENSHOT_DIR,"TC-08_borrow_success.png"))
+    page.screenshot(path=os.path.join(SCREENSHOT_DIR,"TC-08-borrow_success.png"))
 
 def test_view_borrowed_books(page, test_config):
     """TC-09: View borrowed books list (*Xem danh sách sách đang mượn — tab Mượn / Trả*)
@@ -86,7 +86,7 @@ def test_view_borrowed_books(page, test_config):
     return_buttons = page.locator('flt-semantics[role="button"]:has-text("Trả sách")')
     assert return_buttons.count() > 0, \
         "Lỗi: Không tìm thấy bất kỳ cuốn sách nào đang mượn hoặc không thấy nút 'Trả sách' trong tab Mượn / Trả."
-    page.screenshot(path=os.path.join(SCREENSHOT_DIR,"TC-09_view_borrowed_books.png"))
+    page.screenshot(path=os.path.join(SCREENSHOT_DIR,"TC-09-view_borrowed_books.png"))
 
 def test_return_book(page, test_config):
     """TC-10: Return a borrowed book (*Trả sách đang mượn*)
@@ -127,4 +127,4 @@ def test_return_book(page, test_config):
     sem_text = " ".join(page.locator("flt-semantics").all_text_contents()).lower()
     assert "thành công" in sem_text or "trả sách" in sem_text, \
         "Lỗi: Việc trả sách không thành công hoặc không nhận diện được thông báo trả sách."
-    page.screenshot(path=os.path.join(SCREENSHOT_DIR,"TC-10_return_success.png"))
+    page.screenshot(path=os.path.join(SCREENSHOT_DIR,"TC-10-return_success.png"))
